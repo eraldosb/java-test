@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LMS Uni-Level | Painel do Aluno</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand__logo">UL</div>
+          <div>
+            <strong>Uni-Level LMS</strong>
+            <p>Nivelamento 2026/1</p>
+          </div>
+        </div>
+
+        <label class="search-box" for="module-search">
+          <span>🔎</span>
+          <input id="module-search" type="text" placeholder="Buscar módulo ou aula" />
+        </label>
+
+        <nav>
+          <p class="section-title">Módulos</p>
+          <ul id="module-list" class="menu"></ul>
+        </nav>
+
+        <section class="quick-actions">
+          <p class="section-title">Ações rápidas</p>
+          <button class="ghost-btn">Continuar de onde parei</button>
+          <button class="ghost-btn">Baixar material em PDF</button>
+          <button class="ghost-btn">Falar com tutor</button>
+        </section>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <h1>Bem-vindo(a), aluno(a) 👋</h1>
+            <p>
+              Plataforma repensada com foco em usabilidade: navegação simplificada, progresso claro e acesso rápido ao conteúdo.
+            </p>
+          </div>
+          <div class="topbar__actions">
+            <button id="toggle-contrast" class="chip">Alto contraste</button>
+            <button id="toggle-density" class="chip">Modo compacto</button>
+          </div>
+        </header>
+
+        <section class="stats-grid" id="stats-grid"></section>
+
+        <section class="content-grid">
+          <article class="card lesson-player">
+            <div class="card__header">
+              <h2 id="lesson-title">Selecione uma aula</h2>
+              <span class="badge" id="lesson-status">Aguardando</span>
+            </div>
+            <div class="video-placeholder">
+              <div class="play-circle">▶</div>
+              <p id="lesson-description">Escolha uma aula no menu lateral para visualizar detalhes, objetivos e tempo estimado.</p>
+            </div>
+            <div class="card__footer" id="lesson-meta"></div>
+          </article>
+
+          <article class="card timeline">
+            <div class="card__header">
+              <h2>Trilha sugerida da semana</h2>
+              <span class="badge badge--warning">Prioritário</span>
+            </div>
+            <ul id="timeline-list" class="timeline-list"></ul>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
