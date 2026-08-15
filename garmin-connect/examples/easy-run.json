@@ -1,0 +1,7 @@
+{
+  "name": "Corrida leve 5km",
+  "sport": "running",
+  "steps": [
+    {"type": "interval", "distanceMeters": 5000}
+  ]
+}

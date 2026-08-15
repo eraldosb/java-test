@@ -5,6 +5,8 @@
     <property name="dir.jar"     value="${dir.build}/jar"/>
 
     <property name="main-class"  value="cc.engeld.HelloWorld"/>
+    <property name="garmin-main-class" value="cc.engeld.garmin.cli.GarminCli"/>
+    <property name="args" value=""/>
 
     <target name="clean">
         <delete dir="${dir.build}"/>
@@ -12,7 +14,7 @@
 
     <target name="compile">
         <mkdir dir="${dir.classes}"/>
-        <javac srcdir="${dir.src}" destdir="${dir.classes}"/>
+        <javac srcdir="${dir.src}" destdir="${dir.classes}" includeantruntime="false"/>
     </target>
 
     <target name="jar" depends="compile">
@@ -26,6 +28,22 @@
 
     <target name="run" depends="jar">
         <java jar="${dir.jar}/${ant.project.name}.jar" fork="true"/>
+    </target>
+
+    <!-- Garmin Connect connector CLI: builds a separate runnable jar reusing the same compiled classes. -->
+    <target name="garmin-jar" depends="compile">
+        <mkdir dir="${dir.jar}"/>
+        <jar destfile="${dir.jar}/garmin-connect.jar" basedir="${dir.classes}">
+            <manifest>
+                <attribute name="Main-Class" value="${garmin-main-class}"/>
+            </manifest>
+        </jar>
+    </target>
+
+    <target name="run-garmin" depends="garmin-jar">
+        <java jar="${dir.jar}/garmin-connect.jar" fork="true" failonerror="true">
+            <arg line="${args}"/>
+        </java>
     </target>
 
     <target name="clean-build" depends="clean,jar"/>

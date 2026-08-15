@@ -2,3 +2,6 @@ build
 typings
 test/**/*.js
 test/**/*.map
+
+# Garmin Connect connector: never commit local session tokens.
+.garmin-connect/

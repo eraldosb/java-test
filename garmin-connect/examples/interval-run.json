@@ -1,0 +1,22 @@
+{
+  "name": "Treino intervalado 5x1km",
+  "sport": "running",
+  "steps": [
+    {"type": "warmup", "durationSec": 600},
+    {
+      "type": "repeat",
+      "repeatCount": 5,
+      "steps": [
+        {
+          "type": "interval",
+          "durationSec": 240,
+          "target": "pace_zone",
+          "paceMinPerKm": "4:30",
+          "paceMaxPerKm": "4:15"
+        },
+        {"type": "recovery", "durationSec": 120}
+      ]
+    },
+    {"type": "cooldown", "durationSec": 600}
+  ]
+}
